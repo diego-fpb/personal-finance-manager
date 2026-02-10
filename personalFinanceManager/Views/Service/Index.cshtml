@@ -1,0 +1,69 @@
+﻿@model List<personalFinanceManager.Models.ServiceVM>
+@{
+}
+
+<div class="row">
+    <div class="col-sm-6">
+        <h2>Services</h2>
+    </div>
+    <div class="col-sm-6 text-end">
+        <a href="/Service/New" class="btn btn-success"><i class="bi bi-plus-circle"></i> New Service</a>
+    </div>
+</div>
+<hr />
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ServiceName</th>
+                    <th>Type</th>
+                    <th style="width:150px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ServiceName</td>
+                        <td>@item.Type</td>
+                        <td style="width:150px">
+                            <a href="/Service/Edit/@item.ServiceId" class="btn btn-primary btn-sm"><i class="bi bi-pencil-square"></i></a>
+                            <button class="btn btn-danger btn-sm" onclick="deleteItem(@item.ServiceId)"><i class="bi bi-trash3"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <script>
+        function deleteItem(serviceId) 
+        {
+        @*
+        if (confirm("Are you sure delete")) {
+                window.location.href = '@Url.Action("Delete", "Service")' + "?id=" + serviceId;
+            }
+        *@
+        Swal.fire({
+              title: "Are you sure?",
+              text: "You won't be able to revert this!",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+              if (result.isConfirmed) {
+                  window.location.href = '@Url.Action("Delete", "Service")' + "?id=" + serviceId;
+              }
+        });
+    }
+    </script>
+}
+
